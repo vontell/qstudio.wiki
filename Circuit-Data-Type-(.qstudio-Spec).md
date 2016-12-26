@@ -2,14 +2,14 @@ The circuit editor has a well-defined data type which is used to convert circuit
 
 ```javascript
 {
-    wires: [
+    wires: [              // An in-order list of wires on the circuit
         {
             type: 0 || 1, // 0 if wire, 1 if truncation
             qubit: int,   // Integer ID of the qubit which this maps to (qubit stored on DB)
         },
         ...
     ],
-    data: [
+    data: [                             // A list of gates/components and their positions/information
         {
             position: [wire, index],    // A 2-element array indicating the initial position of this gate (top-left)
             type: gateType,             // An integer representing the gate type (which may be a predefined type or Custom)
