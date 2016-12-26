@@ -4,7 +4,6 @@ The circuit editor has a well-defined data type which is used to convert circuit
 {
     wires: [
         {
-            index: int,   // Index of the wire (0 -> n-1)
             type: 0 || 1, // 0 if wire, 1 if truncation
             qubit: int,   // Integer ID of the qubit which this maps to (qubit stored on DB)
         },
