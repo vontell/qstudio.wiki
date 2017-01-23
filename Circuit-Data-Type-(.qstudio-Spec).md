@@ -5,7 +5,7 @@ The circuit editor has a well-defined data type which is used to convert circuit
     wires: [              // An in-order list of wires on the circuit
         {
             type: 0 || 1, // 0 if wire, 1 if truncation
-            qubit: int,   // Integer ID of the qubit which this maps to (qubit stored on DB)
+            qubit: int,   // Integer 0 - 4 which represents the initial qubit on this wire (see below)
         },
         ...
     ],
@@ -18,4 +18,13 @@ The circuit editor has a well-defined data type which is used to convert circuit
         },
         ...
     ]
+```
+
+The initial qubit on a wire may be one of the five types below:
+```
+    0: A qubit with state |0>, or the logical 0
+    1: A qubit with state |1>, or the logical 1
+    2: A qubit with state |+>, or the result of H|0>
+    3: A qubit with state |->, or the result of H|1>
+    4: The null qubit, or a wire with no initial state
 ```
